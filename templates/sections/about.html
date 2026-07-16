@@ -1,0 +1,46 @@
+{% if about %}
+<section id="about" class="py-16 md:py-24 section-transition">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="relative order-2 md:order-1">
+        <div class="absolute inset-0 bg-gradient-to-r from-accent-primary to-accent-secondary rounded-2xl blur-2xl opacity-20 animate-pulse-slow"></div>
+        <div class="relative rounded-2xl overflow-hidden border-2 border-white/10 shadow-2xl">
+          <img src="{{ about.image.url }}" 
+               alt="{{ about.image_alt }}" 
+               class="w-full max-w-md mx-auto hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+      
+      <div class="order-1 md:order-2">
+        <span class="text-accent-primary font-semibold text-sm tracking-wider uppercase">About Me</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 mt-2">
+          Who <span class="gradient-text">I Am</span>
+        </h2>
+        <p class="text-gray-400 text-lg mb-6 leading-relaxed">{{ about.description|safe }}</p>
+        
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div class="text-center glass p-4 rounded-xl card-hover">
+            <div class="text-3xl font-bold gradient-text counter" data-target="{{ about.years_experience|default:'3' }}">0</div>
+            <div class="text-sm text-gray-400 mt-1">Years Experience</div>
+          </div>
+          <div class="text-center glass p-4 rounded-xl card-hover">
+            <div class="text-3xl font-bold gradient-text counter" data-target="{{ about.projects_count|default:'20' }}">0</div>
+            <div class="text-sm text-gray-400 mt-1">Projects Done</div>
+          </div>
+          <div class="text-center glass p-4 rounded-xl card-hover">
+            <div class="text-3xl font-bold gradient-text counter" data-target="{{ about.clients_count|default:'15' }}">0</div>
+            <div class="text-sm text-gray-400 mt-1">Happy Clients</div>
+          </div>
+        </div>
+        
+        <a href="#contact" class="btn-primary">
+          Let's Connect
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

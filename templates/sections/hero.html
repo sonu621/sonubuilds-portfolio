@@ -1,0 +1,709 @@
+{% load static %}
+
+<section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+  
+  <!-- ==========================================
+       BACKGROUND EFFECTS
+  ========================================== -->
+  
+  <!-- Animated Grid -->
+  <div class="absolute inset-0 -z-10 hero-grid"></div>
+  
+  <!-- Glow Orbs -->
+  <div class="absolute inset-0 -z-10">
+    <div class="absolute top-20 left-20 w-96 h-96 bg-accent-primary/30 rounded-full blur-3xl hero-orb-1"></div>
+    <div class="absolute bottom-20 right-20 w-96 h-96 bg-accent-secondary/30 rounded-full blur-3xl hero-orb-2"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple-500/10 rounded-full blur-3xl hero-orb-3"></div>
+    <div class="absolute top-40 right-40 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl hero-orb-4"></div>
+    <div class="absolute bottom-40 left-40 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl hero-orb-5"></div>
+  </div>
+
+  <!-- Floating Particles -->
+  <div class="absolute inset-0 -z-5 pointer-events-none hero-particles">
+    <span class="particle" style="--delay: 0s; --x: 10%; --y: 20%; --size: 4px;"></span>
+    <span class="particle" style="--delay: 1s; --x: 85%; --y: 15%; --size: 6px;"></span>
+    <span class="particle" style="--delay: 2s; --x: 20%; --y: 80%; --size: 3px;"></span>
+    <span class="particle" style="--delay: 3s; --x: 90%; --y: 70%; --size: 5px;"></span>
+    <span class="particle" style="--delay: 0.5s; --x: 50%; --y: 10%; --size: 4px;"></span>
+    <span class="particle" style="--delay: 1.5s; --x: 70%; --y: 90%; --size: 3px;"></span>
+    <span class="particle" style="--delay: 2.5s; --x: 30%; --y: 30%; --size: 6px;"></span>
+    <span class="particle" style="--delay: 3.5s; --x: 60%; --y: 60%; --size: 4px;"></span>
+    <span class="particle" style="--delay: 4s; --x: 15%; --y: 70%; --size: 5px;"></span>
+    <span class="particle" style="--delay: 0.8s; --x: 75%; --y: 40%; --size: 3px;"></span>
+    <span class="particle" style="--delay: 1.8s; --x: 40%; --y: 85%; --size: 4px;"></span>
+    <span class="particle" style="--delay: 2.8s; --x: 95%; --y: 50%; --size: 5px;"></span>
+  </div>
+
+  <!-- Scanning Line Effect -->
+  <div class="absolute inset-0 -z-5 pointer-events-none hero-scan"></div>
+
+  <!-- ==========================================
+       MAIN CONTENT
+  ========================================== -->
+  
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-5xl mx-auto">
+      
+      <!-- Badge - Animated Entrance -->
+      <div class="hero-badge-wrapper">
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full glass mb-8 hero-badge">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+          </span>
+          <span class="text-sm text-gray-300 font-medium tracking-wider">OPEN TO OPPORTUNITIES</span>
+          <span class="w-px h-6 bg-white/10"></span>
+          <span class="text-xs text-accent-primary font-mono">✦ AVAILABLE</span>
+        </div>
+      </div>
+
+      <!-- Main Heading - Cinematic Split Text -->
+      <div class="hero-heading-wrapper mb-8">
+        <div class="overflow-hidden">
+          <div class="hero-line">
+            <span class="hero-line-text block text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.1]">
+              <span class="hero-word" style="--index: 0;">Hi,</span>
+              <span class="hero-word" style="--index: 1;">I'm</span>
+            </span>
+          </div>
+        </div>
+        <div class="overflow-hidden mt-2">
+          <div class="hero-line">
+            <span class="hero-line-text block text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[1.1]">
+              <span class="hero-name-gradient hero-word" style="--index: 2;">
+                {{ hero.first_name }}
+              </span>
+              <span class="hero-word" style="--index: 3;">
+                <span class="hero-name-gradient">{{ hero.last_name }}</span>
+                <span class="hero-dot">.</span>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tagline with Enhanced Typing Effect -->
+      <div class="hero-typing-wrapper mb-8">
+        <div class="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 h-14 flex items-center justify-center gap-2">
+          <span class="text-gray-500 font-light">✦</span>
+          <span id="typingText" class="hero-typing-text"></span>
+          <span class="typing-cursor"></span>
+          <span class="text-gray-500 font-light">✦</span>
+        </div>
+      </div>
+
+      <!-- Description with Stagger Animation -->
+      <p class="hero-description text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-12 px-4 leading-relaxed">
+        I build premium web applications with Python, Django, and modern frontend technologies.
+        Specializing in scalable backend systems and delightful user experiences.
+      </p>
+
+      <!-- CTA Buttons with Glow Effect -->
+      <div class="hero-cta-wrapper flex flex-col sm:flex-row gap-5 justify-center items-center mb-14">
+        <a href="#projects" class="hero-btn-primary group relative">
+          <span class="relative z-10 inline-flex items-center gap-3">
+            View My Work
+            <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </span>
+          <span class="absolute inset-0 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"></span>
+        </a>
+        
+        <a href="#contact" class="hero-btn-secondary group">
+          <span class="relative z-10 inline-flex items-center gap-3">
+            Let's Talk
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Social Links with Hover Animation -->
+      <div class="hero-social-wrapper flex justify-center gap-8">
+        <a href="#" class="hero-social-link group">
+          <span class="relative">
+            <i class="devicon-github-original text-2xl group-hover:text-accent-primary transition-all duration-300"></i>
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-primary group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="#" class="hero-social-link group">
+          <span class="relative">
+            <i class="devicon-linkedin-plain text-2xl group-hover:text-accent-primary transition-all duration-300"></i>
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-primary group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="#" class="hero-social-link group">
+          <span class="relative">
+            <i class="devicon-twitter-original text-2xl group-hover:text-accent-primary transition-all duration-300"></i>
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-primary group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+        <a href="#" class="hero-social-link group">
+          <span class="relative">
+            <i class="devicon-devicon-plain text-2xl group-hover:text-accent-primary transition-all duration-300"></i>
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-primary group-hover:w-full transition-all duration-300"></span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Scroll Indicator with Animation -->
+      <div class="hero-scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+        <span class="text-xs text-gray-500 uppercase tracking-[0.2em] font-medium">Scroll</span>
+        <div class="hero-scroll-mouse">
+          <div class="hero-scroll-wheel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DECORATIVE ELEMENTS
+  ========================================== -->
+  
+  <!-- Corner Decorations -->
+  <div class="hero-corner hero-corner-tl"></div>
+  <div class="hero-corner hero-corner-tr"></div>
+  <div class="hero-corner hero-corner-bl"></div>
+  <div class="hero-corner hero-corner-br"></div>
+
+</section>
+
+<!-- ==========================================
+     SCRIPTS
+========================================== -->
+<script>
+  // ==========================================
+  // ENHANCED TYPING EFFECT
+  // ==========================================
+  
+  const typingTexts = [
+    'Python Django Developer',
+    'Full Stack Developer',
+    'UI/UX Enthusiast',
+    'Problem Solver',
+    'Tech Innovator'
+  ];
+
+  let textIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typingElement = document.getElementById('typingText');
+
+  function typeEffect() {
+    if (!typingElement) return;
+    
+    const currentText = typingTexts[textIndex];
+    
+    if (isDeleting) {
+      typingElement.textContent = currentText.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typingElement.textContent = currentText.substring(0, charIndex + 1);
+      charIndex++;
+    }
+    
+    if (!isDeleting && charIndex === currentText.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 2500);
+      return;
+    }
+    
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      textIndex = (textIndex + 1) % typingTexts.length;
+      setTimeout(typeEffect, 500);
+      return;
+    }
+    
+    const speed = isDeleting ? 30 : 80;
+    setTimeout(typeEffect, speed);
+  }
+
+  // Start typing after loader
+  setTimeout(typeEffect, 2800);
+
+  // ==========================================
+  // GSAP HERO ANIMATIONS
+  // ==========================================
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Badge Animation
+    gsap.from('.hero-badge', {
+      duration: 0.8,
+      y: -30,
+      opacity: 0,
+      ease: 'power3.out',
+      delay: 2.2,
+    });
+
+    // Hero Words Animation (Cinematic Split)
+    const heroWords = document.querySelectorAll('.hero-word');
+    heroWords.forEach((word, index) => {
+      gsap.from(word, {
+        duration: 1,
+        y: 80,
+        opacity: 0,
+        rotationX: -15,
+        ease: 'power4.out',
+        delay: 0.4 + (index * 0.15),
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    // Hero Description Animation
+    gsap.from('.hero-description', {
+      duration: 1,
+      y: 30,
+      opacity: 0,
+      ease: 'power3.out',
+      delay: 1.8,
+    });
+
+    // Hero CTA Buttons Animation
+    gsap.from('.hero-btn-primary, .hero-btn-secondary', {
+      duration: 0.8,
+      y: 30,
+      opacity: 0,
+      stagger: 0.15,
+      ease: 'power3.out',
+      delay: 2,
+    });
+
+    // Hero Social Links Animation
+    gsap.from('.hero-social-link', {
+      duration: 0.6,
+      y: 20,
+      opacity: 0,
+      stagger: 0.1,
+      ease: 'power3.out',
+      delay: 2.2,
+    });
+
+    // Hero Orbs Parallax
+    gsap.to('.hero-orb-1', {
+      y: 50,
+      x: -30,
+      duration: 6,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    gsap.to('.hero-orb-2', {
+      y: -40,
+      x: 30,
+      duration: 8,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      delay: 1
+    });
+
+    gsap.to('.hero-orb-3', {
+      scale: 1.2,
+      duration: 10,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // Parallax Glow on Mouse Move
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      
+      const orb1 = document.querySelector('.hero-orb-1');
+      const orb2 = document.querySelector('.hero-orb-2');
+      const orb4 = document.querySelector('.hero-orb-4');
+      const orb5 = document.querySelector('.hero-orb-5');
+      
+      if (orb1) orb1.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+      if (orb2) orb2.style.transform = `translate(${-x * 0.2}px, ${-y * 0.2}px)`;
+      if (orb4) orb4.style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+      if (orb5) orb5.style.transform = `translate(${-x * 0.4}px, ${-y * 0.4}px)`;
+    });
+
+    // Parallax effect on scroll
+    gsap.to('.hero-grid', {
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+      y: 100,
+      opacity: 0.5,
+    });
+
+    // Scroll indicator animation
+    gsap.to('.hero-scroll-wheel', {
+      y: 10,
+      duration: 0.8,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power1.inOut',
+      delay: 3,
+    });
+
+  });
+
+  // ==========================================
+  // PARTICLE ANIMATION WITH GSAP
+  // ==========================================
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const particles = document.querySelectorAll('.particle');
+    
+    particles.forEach((particle, index) => {
+      const delay = parseFloat(particle.style.getPropertyValue('--delay') || 0);
+      const x = parseFloat(particle.style.getPropertyValue('--x') || 50);
+      const y = parseFloat(particle.style.getPropertyValue('--y') || 50);
+      
+      gsap.to(particle, {
+        x: (Math.random() - 0.5) * 200,
+        y: (Math.random() - 0.5) * 200,
+        opacity: 0.3,
+        duration: 3 + Math.random() * 4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: delay,
+      });
+    });
+  });
+
+  console.log('🚀 AWWW-Inspired Hero Section Loaded!');
+</script>
+
+<!-- ==========================================
+     STYLES
+========================================== -->
+<style>
+  /* ==========================================
+     HERO - AWWW INSPIRED STYLES
+  ========================================== */
+
+  /* Background Grid */
+  .hero-grid {
+    background-image: 
+      linear-gradient(rgba(108, 99, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108, 99, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 30s linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  /* Glow Orbs */
+  .hero-orb-1,
+  .hero-orb-2,
+  .hero-orb-4,
+  .hero-orb-5 {
+    transition: transform 0.3s ease-out;
+  }
+
+  .hero-orb-3 {
+    animation: orbPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes orbPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
+  }
+
+  /* Particles */
+  .particle {
+    position: absolute;
+    width: var(--size, 4px);
+    height: var(--size, 4px);
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    background: radial-gradient(circle, rgba(108, 99, 255, 0.6), transparent);
+    border-radius: 50%;
+    opacity: 0.2;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Scanning Line */
+  .hero-scan {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(108, 99, 255, 0.03) 50%,
+      transparent 100%
+    );
+    animation: scanMove 8s linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes scanMove {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  /* Badge */
+  .hero-badge {
+    animation: badgeFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes badgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* Heading Words */
+  .hero-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(80px) rotateX(-15deg);
+  }
+
+  .hero-name-gradient {
+    background: linear-gradient(135deg, #6C63FF 0%, #FF6584 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-dot {
+    color: #6C63FF;
+    -webkit-text-fill-color: #6C63FF;
+  }
+
+  /* Typing Text */
+  .hero-typing-text {
+    background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 500;
+  }
+
+  /* Primary Button */
+  .hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #6C63FF, #7c3aed);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+  }
+
+  .hero-btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(108, 99, 255, 0.3);
+  }
+
+  .hero-btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #7c3aed, #6C63FF);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .hero-btn-primary:hover::before {
+    opacity: 1;
+  }
+
+  /* Secondary Button */
+  .hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2.5rem;
+    border-radius: 9999px;
+    border: 2px solid rgba(108, 99, 255, 0.3);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+    text-decoration: none;
+  }
+
+  .hero-btn-secondary:hover {
+    transform: translateY(-3px);
+    border-color: #6C63FF;
+    background: rgba(108, 99, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(108, 99, 255, 0.1);
+  }
+
+  /* Social Links */
+  .hero-social-link {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .hero-social-link:hover {
+    transform: translateY(-5px) scale(1.1);
+  }
+
+  /* Scroll Indicator */
+  .hero-scroll-mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+    position: relative;
+    transition: border-color 0.3s ease;
+  }
+
+  .hero-scroll-mouse:hover {
+    border-color: rgba(108, 99, 255, 0.4);
+  }
+
+  .hero-scroll-wheel {
+    width: 4px;
+    height: 10px;
+    background: linear-gradient(to bottom, #6C63FF, #FF6584);
+    border-radius: 9999px;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Corner Decorations */
+  .hero-corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    opacity: 0;
+    animation: cornerFade 1s ease forwards 2s;
+  }
+
+  .hero-corner-tl {
+    top: 2rem;
+    left: 2rem;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .hero-corner-tr {
+    top: 2rem;
+    right: 2rem;
+    border-left: none;
+    border-bottom: none;
+  }
+
+  .hero-corner-bl {
+    bottom: 2rem;
+    left: 2rem;
+    border-right: none;
+    border-top: none;
+  }
+
+  .hero-corner-br {
+    bottom: 2rem;
+    right: 2rem;
+    border-left: none;
+    border-top: none;
+  }
+
+  @keyframes cornerFade {
+    to { opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero-corner {
+      width: 30px;
+      height: 30px;
+    }
+    
+    .hero-corner-tl,
+    .hero-corner-tr {
+      top: 1rem;
+    }
+    
+    .hero-corner-bl,
+    .hero-corner-br {
+      bottom: 1rem;
+    }
+    
+    .hero-corner-tl,
+    .hero-corner-bl {
+      left: 1rem;
+    }
+    
+    .hero-corner-tr,
+    .hero-corner-br {
+      right: 1rem;
+    }
+
+    .hero-typing-wrapper {
+      height: 3.5rem;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .hero-scroll-mouse {
+      width: 20px;
+      height: 32px;
+    }
+
+    .hero-scroll-wheel {
+      height: 8px;
+      top: 6px;
+    }
+
+    .hero-grid {
+      background-size: 30px 30px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-badge {
+      padding: 0.5rem 1rem;
+      font-size: 0.65rem;
+    }
+
+    .hero-badge span {
+      font-size: 0.65rem;
+    }
+
+    .hero-description {
+      font-size: 0.875rem;
+    }
+
+    .hero-social-wrapper {
+      gap: 1.5rem;
+    }
+  }
+</style>

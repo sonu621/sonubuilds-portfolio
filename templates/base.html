@@ -1,0 +1,953 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Sonu Gupta">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+    
+    <title>
+      {% block title %}
+        Sonu Gupta | Python Django Developer
+      {% endblock %}
+    </title>
+
+    <!-- ==========================================
+     Fonts
+    ========================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;1,500;1,700&display=swap" rel="stylesheet"/>
+
+    <!-- ==========================================
+     Tailwind CSS via CDN
+    ========================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'inter': ['Inter', 'sans-serif'],
+              'playfair': ['Playfair Display', 'serif'],
+            },
+            colors: {
+              'dark': {
+                100: '#1a1a1a',
+                200: '#2a2a2a',
+                300: '#3a3a3a',
+                400: '#4a4a4a',
+                500: '#5a5a5a',
+              },
+              'accent': {
+                primary: '#6C63FF',
+                secondary: '#FF6584',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.8s ease-out forwards',
+              'slide-up': 'slideUp 0.8s ease-out forwards',
+              'slide-in-left': 'slideInLeft 0.8s ease-out forwards',
+              'slide-in-right': 'slideInRight 0.8s ease-out forwards',
+              'scale-in': 'scaleIn 0.6s ease-out forwards',
+              'float': 'float 3s ease-in-out infinite',
+              'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+              'text-gradient': 'gradientShift 3s ease infinite',
+              'spin-slow': 'spin 3s linear infinite',
+              'bounce-slow': 'bounce 2s infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideInLeft: {
+                '0%': { opacity: '0', transform: 'translateX(-50px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              slideInRight: {
+                '0%': { opacity: '0', transform: 'translateX(50px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              scaleIn: {
+                '0%': { opacity: '0', transform: 'scale(0.8)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              glowPulse: {
+                '0%, 100%': { boxShadow: '0 0 20px rgba(108, 99, 255, 0.2)' },
+                '50%': { boxShadow: '0 0 40px rgba(108, 99, 255, 0.4)' },
+              },
+              gradientShift: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+            },
+          },
+        },
+        plugins: [],
+      }
+    </script>
+
+    <!-- ==========================================
+     Third-Party Libraries
+    ========================================== -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"/>
+
+    <!-- ==========================================
+     Custom CSS
+    ========================================== -->
+    <style>
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: #1a1a1a;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #6C63FF, #FF6584);
+        border-radius: 9999px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #7c73ff, #ff7594);
+      }
+
+      ::selection {
+        background: rgba(108, 99, 255, 0.3);
+        color: white;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #6C63FF 0%, #FF6584 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .gradient-text-animate {
+        background: linear-gradient(135deg, #6C63FF 0%, #FF6584 50%, #6C63FF 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 3s ease infinite;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+      }
+
+      /* ==========================================
+         INTRO LOADER - AWWW INSPIRED
+      ========================================== */
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a0a;
+        transition: opacity 1.2s cubic-bezier(0.77, 0, 0.18, 1), 
+                    visibility 1.2s cubic-bezier(0.77, 0, 0.18, 1),
+                    transform 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+        overflow: hidden;
+      }
+
+      #intro.hidden {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.05);
+      }
+
+      .intro-bg {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .intro-grid {
+        position: absolute;
+        inset: 0;
+        background-image: 
+          linear-gradient(rgba(108, 99, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(108, 99, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: gridMove 20s linear infinite;
+      }
+
+      @keyframes gridMove {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(60px, 60px); }
+      }
+
+      .intro-glow-1 {
+        position: absolute;
+        top: -20%;
+        left: -10%;
+        width: 60%;
+        height: 60%;
+        background: radial-gradient(circle, rgba(108, 99, 255, 0.3) 0%, transparent 70%);
+        filter: blur(80px);
+        animation: glowFloat1 8s ease-in-out infinite;
+      }
+
+      .intro-glow-2 {
+        position: absolute;
+        bottom: -20%;
+        right: -10%;
+        width: 50%;
+        height: 50%;
+        background: radial-gradient(circle, rgba(255, 101, 132, 0.25) 0%, transparent 70%);
+        filter: blur(80px);
+        animation: glowFloat2 10s ease-in-out infinite;
+      }
+
+      .intro-glow-3 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        height: 80%;
+        background: radial-gradient(circle, rgba(108, 99, 255, 0.05) 0%, transparent 70%);
+        filter: blur(100px);
+        animation: glowFloat3 6s ease-in-out infinite;
+      }
+
+      @keyframes glowFloat1 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(10%, 10%) scale(1.2); }
+      }
+
+      @keyframes glowFloat2 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-10%, -10%) scale(1.3); }
+      }
+
+      @keyframes glowFloat3 {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+        50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+      }
+
+      .intro-particles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .intro-particles span {
+        position: absolute;
+        display: block;
+        width: 4px;
+        height: 4px;
+        background: radial-gradient(circle, rgba(108, 99, 255, 0.6), transparent);
+        border-radius: 50%;
+        animation: particleFloat 15s linear infinite;
+      }
+
+      .intro-particles span:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+      .intro-particles span:nth-child(2) { left: 20%; top: 80%; animation-delay: 1s; }
+      .intro-particles span:nth-child(3) { left: 30%; top: 10%; animation-delay: 2s; }
+      .intro-particles span:nth-child(4) { left: 40%; top: 70%; animation-delay: 3s; }
+      .intro-particles span:nth-child(5) { left: 50%; top: 30%; animation-delay: 4s; }
+      .intro-particles span:nth-child(6) { left: 60%; top: 90%; animation-delay: 5s; }
+      .intro-particles span:nth-child(7) { left: 70%; top: 15%; animation-delay: 6s; }
+      .intro-particles span:nth-child(8) { left: 80%; top: 60%; animation-delay: 7s; }
+      .intro-particles span:nth-child(9) { left: 90%; top: 40%; animation-delay: 8s; }
+      .intro-particles span:nth-child(10) { left: 15%; top: 50%; animation-delay: 9s; }
+      .intro-particles span:nth-child(11) { left: 75%; top: 85%; animation-delay: 10s; }
+      .intro-particles span:nth-child(12) { left: 45%; top: 5%; animation-delay: 11s; }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0;
+        }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% {
+          transform: translate(var(--tx, 100px), var(--ty, -100px)) scale(0);
+          opacity: 0;
+        }
+      }
+
+      .intro-particles span:nth-child(odd) { --tx: 80px; --ty: -120px; }
+      .intro-particles span:nth-child(even) { --tx: -80px; --ty: 120px; }
+
+      .intro-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .intro-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: tagFadeIn 0.8s ease forwards 0.5s;
+      }
+
+      .intro-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: #22c55e;
+        border-radius: 50%;
+        animation: dotPulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes dotPulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.5); opacity: 0.5; }
+      }
+
+      @keyframes tagFadeIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .intro-name {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: clamp(3rem, 10vw, 8rem);
+        color: white;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        position: relative;
+      }
+
+      .intro-name span {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(60px) rotateX(-20deg);
+        animation: nameReveal 1.2s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+      }
+
+      .intro-name .name-first {
+        color: #6C63FF;
+        text-shadow: 0 0 40px rgba(108, 99, 255, 0.3);
+      }
+
+      .intro-name .name-rest {
+        background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .intro-name .name-space {
+        width: 0.2em;
+      }
+
+      .intro-name span:nth-child(1) { animation-delay: 0.2s; }
+      .intro-name span:nth-child(2) { animation-delay: 0.35s; }
+      .intro-name span:nth-child(3) { animation-delay: 0.5s; }
+      .intro-name span:nth-child(4) { animation-delay: 0.65s; }
+      .intro-name span:nth-child(5) { animation-delay: 0.8s; }
+
+      @keyframes nameReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(60px) rotateX(-20deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotateX(0);
+        }
+      }
+
+      .intro-subtitle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        opacity: 0;
+        animation: subtitleFadeIn 0.8s ease forwards 1.2s;
+      }
+
+      .intro-line {
+        flex: 1;
+        max-width: 100px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.5), transparent);
+      }
+
+      .intro-role {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+        font-weight: 300;
+        letter-spacing: 0.15em;
+        white-space: nowrap;
+      }
+
+      @keyframes subtitleFadeIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .intro-loader-bar {
+        width: clamp(200px, 40vw, 400px);
+        height: 2px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 9999px;
+        margin: 0 auto 1rem;
+        overflow: hidden;
+        opacity: 0;
+        animation: loaderFadeIn 0.8s ease forwards 1.5s;
+      }
+
+      .intro-loader-progress {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #6C63FF, #FF6584, #6C63FF);
+        background-size: 200% 100%;
+        border-radius: 9999px;
+        animation: loaderGradient 2s linear infinite;
+        transition: width 0.3s ease;
+      }
+
+      @keyframes loaderGradient {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 200% 0%; }
+      }
+
+      @keyframes loaderFadeIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .intro-percentage {
+        display: block;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.75rem;
+        font-weight: 300;
+        letter-spacing: 0.1em;
+        font-variant-numeric: tabular-nums;
+        opacity: 0;
+        animation: loaderFadeIn 0.8s ease forwards 1.7s;
+      }
+
+      .intro-corner {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        opacity: 0;
+        animation: cornerFade 1s ease forwards 1s;
+      }
+
+      .intro-corner.top-left {
+        top: 2rem;
+        left: 2rem;
+        border-right: none;
+        border-bottom: none;
+      }
+
+      .intro-corner.top-right {
+        top: 2rem;
+        right: 2rem;
+        border-left: none;
+        border-bottom: none;
+      }
+
+      .intro-corner.bottom-left {
+        bottom: 2rem;
+        left: 2rem;
+        border-right: none;
+        border-top: none;
+      }
+
+      .intro-corner.bottom-right {
+        bottom: 2rem;
+        right: 2rem;
+        border-left: none;
+        border-top: none;
+      }
+
+      @keyframes cornerFade {
+        to { opacity: 1; }
+      }
+
+      @media (max-width: 768px) {
+        .intro-corner {
+          width: 30px;
+          height: 30px;
+        }
+        
+        .intro-corner.top-left,
+        .intro-corner.top-right {
+          top: 1rem;
+        }
+        
+        .intro-corner.bottom-left,
+        .intro-corner.bottom-right {
+          bottom: 1rem;
+        }
+        
+        .intro-corner.top-left,
+        .intro-corner.bottom-left {
+          left: 1rem;
+        }
+        
+        .intro-corner.top-right,
+        .intro-corner.bottom-right {
+          right: 1rem;
+        }
+        
+        .intro-subtitle {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+        
+        .intro-line {
+          max-width: 60px;
+        }
+        
+        .intro-loader-bar {
+          width: 200px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .intro-tag {
+          font-size: 0.6rem;
+        }
+        
+        .intro-role {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* Typing cursor blink */
+      .typing-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1.2em;
+        background: #6C63FF;
+        margin-left: 2px;
+        animation: blink 1s step-end infinite;
+        vertical-align: text-bottom;
+      }
+      
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      /* Skill tag hover */
+      .skill-tag {
+        padding: 0.25rem 1rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+        cursor: default;
+      }
+      
+      .skill-tag:hover {
+        border-color: rgba(108, 99, 255, 0.5);
+        background: rgba(108, 99, 255, 0.1);
+        transform: scale(1.05);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #6C63FF, #7c3aed);
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        border: 2px solid #6C63FF;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: transparent;
+        cursor: pointer;
+      }
+      
+      .btn-secondary:hover {
+        background: rgba(108, 99, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .section-transition {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .section-transition.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Accessibility Skip Link -->
+    <a class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent-primary focus:text-white focus:rounded-lg" 
+       href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Intro Loader - AWWW Inspired -->
+    <div id="intro">
+      <!-- Animated Background -->
+      <div class="intro-bg">
+        <div class="intro-grid"></div>
+        <div class="intro-glow-1"></div>
+        <div class="intro-glow-2"></div>
+        <div class="intro-glow-3"></div>
+      </div>
+
+      <!-- Floating Particles -->
+      <div class="intro-particles" id="introParticles">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Main Content -->
+      <div class="intro-content">
+        <!-- Small Tag -->
+        <div class="intro-tag">
+          <span class="intro-dot"></span>
+          CREATIVE DEVELOPER
+        </div>
+
+        <!-- Name with Cinematic Animation -->
+        <h1 class="intro-name" id="introName">
+          <span class="name-first">S</span>
+          <span class="name-rest">onu</span>
+          <span class="name-space"></span>
+          <span class="name-first">G</span>
+          <span class="name-rest">upta</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <div class="intro-subtitle">
+          <span class="intro-line"></span>
+          <span class="intro-role">Python · Django · Full Stack</span>
+          <span class="intro-line"></span>
+        </div>
+
+        <!-- Loading Bar -->
+        <div class="intro-loader-bar">
+          <div class="intro-loader-progress" id="loaderProgress"></div>
+        </div>
+
+        <!-- Loading Percentage -->
+        <span class="intro-percentage" id="loaderPercentage">0%</span>
+      </div>
+
+      <!-- Decorative Elements -->
+      <div class="intro-corner top-left"></div>
+      <div class="intro-corner top-right"></div>
+      <div class="intro-corner bottom-left"></div>
+      <div class="intro-corner bottom-right"></div>
+    </div>
+
+    <main id="main-content">
+
+      {% block content %}
+
+      {% endblock %}
+
+    </main>
+
+    <!-- ==========================
+     Libraries
+    ========================== -->
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+    <!-- ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis -->
+    <script src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js"></script>
+
+    <!-- SplitType -->
+    <script src="https://unpkg.com/split-type"></script>
+
+    <!-- ==========================================
+     Main JavaScript
+    ========================================== -->
+    <script>
+      // ==========================================
+      // Smooth Scroll with Lenis
+      // ==========================================
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+
+      gsap.ticker.lagSmoothing(0);
+
+      // ==========================================
+      // INTRO LOADER - AWWW INSPIRED
+      // ==========================================
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const loader = document.getElementById('intro');
+        const progressBar = document.getElementById('loaderProgress');
+        const percentageText = document.getElementById('loaderPercentage');
+        
+        let progress = 0;
+        const duration = 2000;
+        const interval = 30;
+        const steps = duration / interval;
+        const increment = 100 / steps;
+        
+        const progressInterval = setInterval(() => {
+          progress += increment;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(progressInterval);
+            
+            setTimeout(() => {
+              loader.classList.add('hidden');
+            }, 500);
+          }
+          
+          progressBar.style.width = progress + '%';
+          percentageText.textContent = Math.floor(progress) + '%';
+        }, interval);
+        
+        const particles = document.querySelectorAll('.intro-particles span');
+        particles.forEach((particle) => {
+          const x = (Math.random() - 0.5) * 200;
+          const y = (Math.random() - 0.5) * 200;
+          particle.style.setProperty('--tx', x + 'px');
+          particle.style.setProperty('--ty', y + 'px');
+        });
+      });
+
+      // ==========================================
+      // NAME SPLIT ANIMATION WITH GSAP
+      // ==========================================
+
+      gsap.from('.intro-name .name-first', {
+        duration: 1.2,
+        scale: 0,
+        rotation: -15,
+        opacity: 0,
+        stagger: 0.15,
+        ease: 'back.out(1.7)',
+        delay: 0.3,
+      });
+
+      gsap.from('.intro-name .name-rest', {
+        duration: 1.2,
+        y: 40,
+        opacity: 0,
+        stagger: 0.1,
+        ease: 'power3.out',
+        delay: 0.4,
+      });
+
+      // ==========================================
+      // PARALLAX GLOW ON MOUSE MOVE
+      // ==========================================
+
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        
+        const glow1 = document.querySelector('.intro-glow-1');
+        const glow2 = document.querySelector('.intro-glow-2');
+        
+        if (glow1) {
+          glow1.style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+        }
+        if (glow2) {
+          glow2.style.transform = `translate(${-x * 0.3}px, ${-y * 0.3}px)`;
+        }
+      });
+
+      // ==========================================
+      // GSAP Animations for Sections
+      // ==========================================
+      gsap.registerPlugin(ScrollTrigger);
+
+      document.querySelectorAll('.section-transition').forEach((section) => {
+        gsap.to(section, {
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 85%',
+            end: 'top 20%',
+            toggleActions: 'play none none reverse',
+          },
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+        });
+      });
+
+      document.querySelectorAll('.stagger-children').forEach((container) => {
+        gsap.from(container.children, {
+          scrollTrigger: {
+            trigger: container,
+            start: 'top 85%',
+            end: 'top 20%',
+            toggleActions: 'play none none reverse',
+          },
+          y: 50,
+          opacity: 0,
+          stagger: 0.1,
+          duration: 0.6,
+          ease: 'power3.out',
+        });
+      });
+
+      // ==========================================
+      // Counter animation
+      // ==========================================
+      document.querySelectorAll('.counter').forEach((counter) => {
+        const target = parseInt(counter.dataset.target);
+        const duration = 2000;
+        let startTime = null;
+        let animationId = null;
+
+        function updateCounter(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const current = Math.floor(progress * target);
+          counter.textContent = current + '+';
+          
+          if (progress < 1) {
+            animationId = requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target + '+';
+          }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              startTime = null;
+              if (animationId) cancelAnimationFrame(animationId);
+              animationId = requestAnimationFrame(updateCounter);
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+        
+        observer.observe(counter);
+      });
+
+      // ==========================================
+      // Form submission
+      // ==========================================
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalHTML = submitBtn.innerHTML;
+          
+          submitBtn.innerHTML = '<span class="spinner"></span> Sending...';
+          submitBtn.disabled = true;
+          
+          setTimeout(() => {
+            submitBtn.innerHTML = '✓ Message Sent!';
+            submitBtn.className = 'btn-primary bg-green-500 hover:bg-green-600';
+            
+            setTimeout(() => {
+              submitBtn.innerHTML = originalHTML;
+              submitBtn.disabled = false;
+              submitBtn.className = 'btn-primary';
+              this.reset();
+            }, 3000);
+          }, 2000);
+        });
+      }
+
+      console.log('🚀 Portfolio with AWWW-inspired intro & Tailwind CSS!');
+    </script>
+
+    <!-- Additional block for page-specific JS -->
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
