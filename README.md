@@ -134,7 +134,7 @@ sonubuilds-portfolio/
 ├── requirements.txt # Python dependencies
 ├── Procfile.tailwind # Tailwind build process
 └── README.md # Project documentation
-
+```
 
 ---
 
@@ -169,6 +169,7 @@ The project includes the following dynamic models, all manageable through Django
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/sonubuilds-portfolio.git
+```
 cd sonubuilds-portfolio
 
 ## Step 2: Create Virtual Environment
